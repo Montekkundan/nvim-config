@@ -59,6 +59,13 @@ From terminal (headless):
 - `<leader>xq` quickfix diagnostics
 - `<leader>xl` location list diagnostics
 - `<leader>xr` LSP references in Trouble
+- `<leader>td` show TODO/FIXME in Trouble
+- `<leader>tt` show TODO/FIXME in Telescope
+- `<leader>gd` open Diffview
+- `<leader>gD` close Diffview
+- `<leader>gg` open Neogit
+- `<leader>qs` save session
+- `<leader>qr` restore session
 
 ## Optional Elixir LS path
 
