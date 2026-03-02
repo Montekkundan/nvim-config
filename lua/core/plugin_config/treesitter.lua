@@ -1,10 +1,11 @@
-require'nvim-treesitter.configs'.setup {
-  -- A list of parser names, or "all"
-  ensure_installed = { "c", "lua", "rust", "ruby", "vim", "html" },
-
-  -- Install parsers synchronously (only applied to `ensure_installed`)
+require('nvim-treesitter.configs').setup {
+  -- Keep startup deterministic; install/update parsers via :NvimBootstrap.
+  ensure_installed = {},
   sync_install = false,
-  auto_install = true,
+
+  -- Never install parsers during buffer open.
+  auto_install = false,
+
   highlight = {
     enable = true,
   },
