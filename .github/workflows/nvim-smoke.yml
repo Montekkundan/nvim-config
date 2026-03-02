@@ -1,0 +1,32 @@
+name: nvim-smoke
+
+on:
+  push:
+    branches:
+      - '**'
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Neovim
+        uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: stable
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ripgrep fd-find
+          if ! command -v fd >/dev/null 2>&1; then
+            sudo ln -s "$(command -v fdfind)" /usr/local/bin/fd
+          fi
+
+      - name: Neovim headless smoke test
+        run: |
+          ./scripts/test-config.sh --headless '+qall'

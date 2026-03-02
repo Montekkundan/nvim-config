@@ -76,3 +76,9 @@ export ELIXIR_LS_PATH="/absolute/path/to/language_server.sh"
 ```
 
 If `ELIXIR_LS_PATH` is not set, config falls back to `elixir-ls` on PATH.
+
+## Repository hygiene
+
+- `.nvim-test/` is gitignored.
+- `.editorconfig` and `.stylua.toml` are included for consistent formatting.
+- GitHub Actions smoke test runs `./scripts/test-config.sh --headless '+qall'`.
