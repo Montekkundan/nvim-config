@@ -1,13 +1,13 @@
 require("lazy").setup({
-  -- Core Plugins
+  -- Core plugins
   "ellisonleao/gruvbox.nvim",
   "nvim-tree/nvim-tree.lua",
   "nvim-tree/nvim-web-devicons",
   "nvim-lualine/lualine.nvim",
   "nvim-treesitter/nvim-treesitter",
-   "lewis6991/gitsigns.nvim",
+  "lewis6991/gitsigns.nvim",
 
-  -- Completion Plugins
+  -- Completion plugins
   "hrsh7th/nvim-cmp",
   "hrsh7th/cmp-nvim-lsp",
   "L3MON4D3/LuaSnip",
@@ -15,10 +15,19 @@ require("lazy").setup({
   "rafamadriz/friendly-snippets",
   "github/copilot.vim",
 
-  -- LSP Setup
+  -- LSP setup
   "williamboman/mason.nvim",
   "williamboman/mason-lspconfig.nvim",
   "neovim/nvim-lspconfig",
+
+  -- Quality of life
+  "folke/which-key.nvim",
+  "stevearc/conform.nvim",
+  "mfussenegger/nvim-lint",
+  {
+    "folke/trouble.nvim",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+  },
 
   -- Telescope
   {
@@ -27,16 +36,15 @@ require("lazy").setup({
     dependencies = { "nvim-lua/plenary.nvim" }
   },
 
-  -- error lens style diagnostics
-{
+  -- Error lens style diagnostics
+  {
     "https://git.sr.ht/~whynothugo/lsp_lines.nvim",
     config = function()
       require("lsp_lines").setup()
       vim.diagnostic.config({
-        virtual_text = false, -- disable default inline diagnostics
+        virtual_text = false,
       })
-     vim.keymap.set("", "<leader>el", require("lsp_lines").toggle, { desc = "toggle lsp lines" })
+      vim.keymap.set("", "<leader>el", require("lsp_lines").toggle, { desc = "Toggle lsp lines" })
     end
-  } 
+  }
 })
-

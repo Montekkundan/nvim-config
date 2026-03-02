@@ -50,6 +50,16 @@ From terminal (headless):
 ./scripts/doctor.sh
 ```
 
+## Default keymaps added
+
+- `<leader>f` format buffer
+- `<leader>ll` run lint
+- `<leader>xx` toggle diagnostics (Trouble)
+- `<leader>xw` buffer diagnostics
+- `<leader>xq` quickfix diagnostics
+- `<leader>xl` location list diagnostics
+- `<leader>xr` LSP references in Trouble
+
 ## Optional Elixir LS path
 
 To use a custom Elixir language server script, set:
