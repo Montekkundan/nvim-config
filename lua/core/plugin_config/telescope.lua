@@ -1,4 +1,5 @@
 require('telescope').setup({ file_ignore_patterns = { "node%_modules/.*" } })
+pcall(require('telescope').load_extension, 'fzf')
 local builtin = require('telescope.builtin')
 
 vim.keymap.set('n', '<c-p>', function()
